@@ -15,7 +15,7 @@
 <rect x="24.0" y="24" width="254.66666666666666" height="88" rx="10" fill="#0e1217" stroke="#253140"/>
 <rect x="24.0" y="24" width="4" height="88" rx="2" fill="#5c9ded"/>
 <text x="44.0" y="48" class="m" font-size="10" letter-spacing="2" fill="#8792a0">CONTRIBUIÇÕES</text>
-<text x="44.0" y="82" class="s" font-size="28" font-weight="700" fill="#e8edf3">2.944</text>
+<text x="44.0" y="82" class="s" font-size="28" font-weight="700" fill="#e8edf3">2.945</text>
 <text x="44.0" y="101" class="m" font-size="10" fill="#5c9ded">desde 1 jan 2024</text>
 <rect x="292.66666666666663" y="24" width="254.66666666666666" height="88" rx="10" fill="#0e1217" stroke="#253140"/>
 <rect x="292.66666666666663" y="24" width="4" height="88" rx="2" fill="#2f6bc4"/>
@@ -28,7 +28,7 @@
 <text x="581.3333333333333" y="82" class="s" font-size="28" font-weight="700" fill="#e8edf3">617 dias</text>
 <text x="581.3333333333333" y="101" class="m" font-size="10" fill="#1f4b8f">desde 31 mar 2025</text>
 <text x="64" y="146" class="m" font-size="10" letter-spacing="2" fill="#8792a0">ÚLTIMOS 12 MESES</text>
-<text x="776" y="146" class="m" font-size="11" fill="#5c9ded" text-anchor="end">1.651 contribuições</text>
+<text x="776" y="146" class="m" font-size="11" fill="#5c9ded" text-anchor="end">1.652 contribuições</text>
 <text x="64" y="168" class="m" font-size="9" fill="#8792a0">dez</text>
 <text x="116" y="168" class="m" font-size="9" fill="#8792a0">jan</text>
 <text x="168" y="168" class="m" font-size="9" fill="#8792a0">fev</text>
