@@ -1,19 +1,19 @@
 {
   "type": "normal",
   "fileName": "profile-cinza.svg",
-  "backgroundColor": "#161a1b",
-  "foregroundColor": "#c3c8ca",
-  "strongColor": "#e7eaeb",
-  "weakColor": "#555b5d",
-  "radarColor": "#8a9194",
+  "backgroundColor": "#131920",
+  "foregroundColor": "#c4cbd4",
+  "strongColor": "#e8edf3",
+  "weakColor": "#4f5a66",
+  "radarColor": "#5c9ded",
   "growingAnimation": true,
-  "contribColors": ["#1f2425", "#3a4042", "#555b5d", "#8a9194", "#c3c8ca"],
+  "contribColors": ["#19212b", "#16325c", "#1f4b8f", "#2f6bc4", "#5c9ded"],
   "l10n": {
     "commit": "Commits",
     "repo": "Repos",
     "review": "Reviews",
     "pullreq": "PRs",
     "issue": "Issues",
-    "contrib": "contribuições"
+    "contrib": "contribuições nos últimos 12 meses"
   }
 }
