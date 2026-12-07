@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="210" viewBox="0 0 840 210">
+<defs>
+<linearGradient id="gPanel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c2122"/><stop offset="1" stop-color="#111415"/></linearGradient>
+<linearGradient id="gSwoosh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#555b5d"/><stop offset="1" stop-color="#2b3133"/></linearGradient>
+<linearGradient id="gText" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a9194"/><stop offset="1" stop-color="#e7eaeb"/></linearGradient>
+
+</defs>
+<style>
+.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace} .s{font-family:'Segoe UI',-apple-system,Ubuntu,'Helvetica Neue',Arial,sans-serif}
+.blink{animation:b 1.1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+.fade{animation:f 1.4s ease-out both}@keyframes f{from{opacity:0}to{opacity:1}}
+.spin{transform-box:fill-box;transform-origin:center;animation:r 24s linear infinite}@keyframes r{to{transform:rotate(360deg)}}
+</style>
+
+<rect x=".5" y=".5" width="839" height="209" rx="12" fill="url(#gPanel)" stroke="#2b3133"/>
+<path d="M806 1 L839 1 L839 34 Z" fill="#555b5d"/>
+<rect x="24" y="28" width="3" height="154" rx="1.5" fill="#8a9194"/>
+<circle cx="47" cy="41" r="3" fill="#c3c8ca"/><text x="56" y="44" class="m" font-size="8.5" letter-spacing="2" fill="#8a9194" text-anchor="start">LEI DO DIA · 07.12.2026</text>
+<text x="44" y="84" class="s" font-size="24" font-weight="800" letter-spacing="1.5" fill="#e7eaeb">LEI DE HYRUM</text>
+<text x="44" y="112" class="s" font-size="11.5" fill="#c3c8ca">Com usuários suficientes, todo</text><text x="44" y="129" class="s" font-size="11.5" fill="#c3c8ca">comportamento observável da sua</text><text x="44" y="146" class="s" font-size="11.5" fill="#c3c8ca">API vira dependência de alguém.</text>
+<text x="44" y="186" class="m" font-size="7.5" letter-spacing="1.5" fill="#555b5d">ATUALIZADA AUTOMATICAMENTE TODA MADRUGADA · UMA LEI DIFERENTE POR DIA</text>
+<rect x="530" y="32" width="280" height="140" rx="8" fill="#111415" stroke="#2b3133"/><circle cx="546" cy="47" r="3.5" fill="#555b5d"/><circle cx="558" cy="47" r="3.5" fill="#555b5d"/><circle cx="570" cy="47" r="3.5" fill="#2b3133"/><text x="670.0" y="51" class="m" font-size="9" fill="#555b5d" text-anchor="middle">na-pratica.log</text><line x1="530" y1="62" x2="810" y2="62" stroke="#2b3133"/>
+<text x="548" y="86" class="m" font-size="10.5" fill="#8a9194">// &#x27;só mudei a ordem do JSON&#x27;</text><text x="548" y="106" class="m" font-size="10.5" fill="#8a9194">// 3 integrações quebradas</text><text x="548" y="126" class="m" font-size="10.5" fill="#e7eaeb">→ versione a API</text>
+<text x="548" y="160" class="m" font-size="10.5" fill="#8a9194">$ <tspan class="blink" fill="#e7eaeb">█</tspan></text>
+
+</svg>
