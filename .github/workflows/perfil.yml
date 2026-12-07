@@ -1,0 +1,46 @@
+name: Atualizar perfil
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # 03:00 em Brasília
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/profile-3d.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: perfil
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gerar SVGs (header, stack, lei do dia, atividade...)
+        run: python3 scripts/perfil.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Gerar gráfico 3D de contribuições
+        uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: .github/profile-3d.json
+
+      - name: Deixar o 3D todo cinza
+        run: python3 scripts/perfil.py --cinza profile-3d-contrib/profile-cinza.svg
+
+      - name: Commit e push
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add assets profile-3d-contrib
+          git commit -m "perfil: atualização automática" || exit 0
+          git pull --rebase
+          git push
