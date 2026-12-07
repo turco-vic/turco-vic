@@ -269,12 +269,10 @@ CAL = "contributionCalendar { totalContributions weeks { contributionDays { cont
 
 
 def dados_github(token, hoje):
-    u = gql('{ user(login: "%s") { createdAt repositories(ownerAffiliations: OWNER, isFork: false, first: 100, privacy: PUBLIC) '
-            '{ nodes { languages(first: 10) { edges { size node { name } } } } } contributionsCollection { %s } } }' % (USER, CAL), token)["user"]
+    u = gql('{ user(login: "%s") { createdAt contributionsCollection { %s } } }' % (USER, CAL), token)["user"]
     ano0 = int(u["createdAt"][:4])
-    partes = []
-    for ano in range(ano0, hoje.year + 1):
-        partes.append('y%d: contributionsCollection(from: "%d-01-01T00:00:00Z", to: "%d-12-31T23:59:59Z") { %s }' % (ano, ano, ano, CAL))
+    partes = ['y%d: contributionsCollection(from: "%d-01-01T00:00:00Z", to: "%d-12-31T23:59:59Z") { %s }' % (a, a, a, CAL)
+              for a in range(ano0, hoje.year + 1)]
     anos = gql('{ user(login: "%s") { %s } }' % (USER, " ".join(partes)), token)["user"]
     todos = {}
     for v in anos.values():
@@ -282,14 +280,24 @@ def dados_github(token, hoje):
             for d in w["contributionDays"]:
                 todos[d["date"]] = d["contributionCount"]
     todos = sorted((k, n) for k, n in todos.items() if k <= hoje.isoformat())
+    # repositórios (paginado): estrelas + linguagens
+    langs, estrelas, cursor = {}, 0, None
+    while True:
+        after = ', after: "%s"' % cursor if cursor else ""
+        r = gql('{ user(login: "%s") { repositories(ownerAffiliations: OWNER, isFork: false, first: 100, privacy: PUBLIC%s) '
+                '{ pageInfo { hasNextPage endCursor } nodes { stargazerCount languages(first: 10) { edges { size node { name } } } } } } }'
+                % (USER, after), token)["user"]["repositories"]
+        for repo in r["nodes"]:
+            estrelas += repo["stargazerCount"]
+            for e in repo["languages"]["edges"]:
+                langs[e["node"]["name"]] = langs.get(e["node"]["name"], 0) + e["size"]
+        if not r["pageInfo"]["hasNextPage"]:
+            break
+        cursor = r["pageInfo"]["endCursor"]
     ult = u["contributionsCollection"]["contributionCalendar"]
-    langs = {}
-    for repo in u["repositories"]["nodes"]:
-        for e in repo["languages"]["edges"]:
-            langs[e["node"]["name"]] = langs.get(e["node"]["name"], 0) + e["size"]
     return {"todos": todos,
             "ano": [(d["date"], d["contributionCount"]) for w in ult["weeks"] for d in w["contributionDays"]],
-            "total_ano": ult["totalContributions"], "langs": langs}
+            "total_ano": ult["totalContributions"], "langs": langs, "estrelas": estrelas}
 
 
 def dados_demo(hoje):
@@ -303,7 +311,7 @@ def dados_demo(hoje):
     ini = hoje - dt.timedelta(days=364 + (hoje.weekday() + 1) % 7)
     ano = [x for x in todos if x[0] >= ini.isoformat()]
     return {"todos": todos, "ano": ano, "total_ano": sum(n for _, n in ano),
-            "langs": {"JavaScript": 52, "TypeScript": 18, "Java": 14, "Vue": 9, "CSS": 5, "HTML": 2}}
+            "langs": {"JavaScript": 52, "TypeScript": 18, "Java": 14, "Vue": 9, "CSS": 5, "HTML": 2}, "estrelas": 154}
 
 
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
@@ -347,9 +355,9 @@ def atividade(d, agora):
     total = sum(n for _, n in d["todos"])
     atual, a_ini, rec, r_ini = sequencias(d["todos"])
     body = [f'<rect x=".5" y=".5" width="{W-1}" height="{h-1}" rx="12" fill="{PANEL}" stroke="{LINE}"/>']
-    tiles = [("CONTRIBUIÇÕES", num(total), "desde " + fmt_data(d["todos"][0][0])),
-             ("SEQUÊNCIA ATUAL", f"{atual} dias", "desde " + fmt_data(a_ini) if a_ini else "—"),
-             ("MAIOR SEQUÊNCIA", f"{rec} dias", "desde " + fmt_data(r_ini) if r_ini else "—")]
+    tiles = [("CONTRIBUIÇÕES", num(d["total_ano"]), "nos últimos 12 meses"),
+             ("ESTRELAS", num(d["estrelas"]), "nos repositórios públicos"),
+             ("SEQUÊNCIA ATUAL", f"{atual} dias", "desde " + fmt_data(a_ini) if a_ini else "—")]
     tw = (W - 48 - 2 * 14) / 3
     cores = [SKIN, SKIN2, LIP]
     for i, (t, n, s) in enumerate(tiles):
@@ -358,11 +366,11 @@ def atividade(d, agora):
         body.append(f'<rect x="{x}" y="24" width="4" height="88" rx="2" fill="{cores[i]}"/>')
         body.append(f'<text x="{x+20}" y="48" class="m" font-size="10" letter-spacing="2" fill="{MID}">{esc(t)}</text>')
         body.append(f'<text x="{x+20}" y="82" class="s" font-size="28" font-weight="700" fill="{HI}">{esc(n)}</text>')
-        body.append(f'<text x="{x+20}" y="101" class="m" font-size="10" fill="{cores[i]}">{esc(s)}</text>')
+        body.append(f'<text x="{x+20}" y="101" class="m" font-size="10" fill="{SKIN}">{esc(s)}</text>')
 
     days = d["ano"]
     body.append(f'<text x="64" y="146" class="m" font-size="10" letter-spacing="2" fill="{MID}">ÚLTIMOS 12 MESES</text>')
-    body.append(f'<text x="{W-64}" y="146" class="m" font-size="11" fill="{SKIN}" text-anchor="end">{num(d["total_ano"])} contribuições</text>')
+    body.append(f'<text x="{W-64}" y="146" class="m" font-size="11" fill="{SKIN}" text-anchor="end">recorde: {rec} dias seguidos</text>')
     nz = sorted(n for _, n in days if n)
     q = [nz[int(len(nz) * p)] for p in (.25, .5, .75)] if nz else [1, 2, 3]
     cell, gap = 10, 3
