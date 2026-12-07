@@ -1,0 +1,19 @@
+{
+  "type": "normal",
+  "fileName": "profile-cinza.svg",
+  "backgroundColor": "#161a1b",
+  "foregroundColor": "#c3c8ca",
+  "strongColor": "#e7eaeb",
+  "weakColor": "#555b5d",
+  "radarColor": "#8a9194",
+  "growingAnimation": true,
+  "contribColors": ["#1f2425", "#3a4042", "#555b5d", "#8a9194", "#c3c8ca"],
+  "l10n": {
+    "commit": "Commits",
+    "repo": "Repos",
+    "review": "Reviews",
+    "pullreq": "PRs",
+    "issue": "Issues",
+    "contrib": "contribuições"
+  }
+}
